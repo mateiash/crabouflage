@@ -1,6 +1,6 @@
 use std::path::{PathBuf};
 
-use clap::Parser;
+use clap::{Parser, Subcommand};
 
 mod target;
 mod image;
@@ -8,31 +8,49 @@ mod image;
 use crate::image::PngFile;
 use crate::target::TargetFile;
 
-#[derive(Debug, Parser)]
-struct Args {
-    /// If not included, inject data into the file.
-    /// If included, extract data previously injected into the file.
-    #[clap(long, short, action)]
-    extract : bool,
-    /// File to inject to or to extract from.
-    #[clap(long, short)]
-    image_path: PathBuf,
-    /// File to be injected, only needs to be provided when the extract flag is not included.
-    #[clap(long, short, default_missing_value = None)]
-    target_path: Option<PathBuf>,
-    /// Location/file for storing the result of the operation.
-    #[clap(long, short)]
-    save_path: PathBuf,
-
+#[derive(Parser, Debug)]
+struct Cli {
+    #[command(subcommand)]
+    command: Command,
 }
 
+#[derive(Subcommand, Debug)]
+enum Command {
+    /// Inject a payload into an image
+    Embed {
+        ///
+        image_path: PathBuf,
+        payload_path: PathBuf,
+        output_path: PathBuf,
+    },
+    /// Extract payload from an image
+    Extract {
+        image_path: PathBuf,
+        output_path: PathBuf,
+    },
+}
 
 fn main() -> Result<(), &'static str> {
-    let args = Args::parse();
+    let cli = Cli::parse();
 
-    let img_path = args.image_path;
-    let save_path = args.save_path;
-    let extract_mode = args.extract;
+    let img_path;
+    let save_path;
+    let mut extract_mode = false;
+
+    let target_path;
+    match cli.command {
+        Command::Embed{image_path, payload_path, output_path} => {
+            img_path = image_path;
+            save_path = output_path;
+            target_path = payload_path;
+        },
+        Command::Extract{image_path, output_path} => {
+            img_path = image_path;
+            target_path = output_path;
+            save_path = PathBuf::new();
+            extract_mode = true;
+        }
+    }
 
     let mut img_file : PngFile = PngFile::from_path(img_path)?;
 
@@ -41,7 +59,7 @@ fn main() -> Result<(), &'static str> {
         return Ok(());
     }
 
-    let target_path = args.target_path.unwrap();
+    
     let target_file : TargetFile = TargetFile::from_path(target_path)?;
     img_file.inject(target_file.bytes(), save_path)?;
 
