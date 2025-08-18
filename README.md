@@ -1,5 +1,7 @@
 # crabouflage
 
+[![Crates.io](https://img.shields.io/crates/v/crabouflage.svg)](https://crates.io/crates/crabouflage)
+
 ```
                            dP                         .8888b dP                            
                            88                         88   " 88                            
@@ -71,6 +73,12 @@ Clone and run in the repo directory:
 
 ```
 cargo install --path .
+```
+
+Or, via crates.io:
+
+```
+cargo install crabouflage
 ```
 
 Try it out by downloading and extracting from this image!
