@@ -2,6 +2,8 @@ use std::fs;
 use std::path::PathBuf;
 use std::io::Write;
 
+use colored::Colorize;
+
 pub struct TargetFile {
     _content_size : u32,
     _title_size : u16,
@@ -89,10 +91,7 @@ impl TargetFile {
             );
         }
 
-        if path.is_file() {
-            let mut file = fs::File::create(path).unwrap();
-            file.write_all(&file_contents.as_slice()).unwrap();
-        } else {
+        if path.is_dir() {
             let mut file_name : String = String::new(); 
             for i in (6+content_size)..(6+content_size+title_size as u32){
                 let byte = Self::read_byte(bytes, (i as usize)*4);
@@ -104,8 +103,14 @@ impl TargetFile {
             new_path.push(file_name);
             let mut file = fs::File::create(new_path).unwrap();
             file.write_all(&file_contents.as_slice()).unwrap();
+            
+        } else {
+            let mut file = fs::File::create(path).unwrap();
+            file.write_all(&file_contents.as_slice()).unwrap();
         }
-
+        println!(
+           "\t{}", "Extracted!".green()
+        );
         
 
     }

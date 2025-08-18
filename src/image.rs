@@ -39,7 +39,7 @@ impl PngFile {
 
         if data.len() * 4 > buf.len() {
             eprintln!("{}",
-                format!("Must inject {} bytes in {} bytes of pixel data.\nThere need to be at least 4 times as many pixel bytes as injection bytes.", data.len(), buf.len()).red().bold()
+                format!("\tMust inject {} bytes in {} bytes of pixel data.\nThere need to be at least 4 times as many pixel bytes as injection bytes.", data.len(), buf.len()).red().bold()
             );
             return Err("Provided data is to big to be contained by the image file.")
         }
@@ -87,7 +87,7 @@ impl PngFile {
 
         writer.write_image_data(&new_data).unwrap();
         println!(
-            "{}",
+            "\t{}",
             format!("Wrote data to file. (total payload of {} bytes)",
             data.len()).green()
         );

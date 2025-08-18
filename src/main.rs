@@ -50,8 +50,8 @@ fn main() -> Result<(), &'static str> {
         },
         Command::Extract{image_path, output_path} => {
             img_path = image_path;
-            target_path = output_path;
-            save_path = PathBuf::new();
+            target_path = PathBuf::new();
+            save_path = output_path;
             extract_mode = true;
         }
     }
