@@ -1,9 +1,10 @@
 use std::fs;
 use std::path::PathBuf;
+use std::io::Write;
 
 pub struct TargetFile {
-    content_size : u32,
-    title_size : u16,
+    _content_size : u32,
+    _title_size : u16,
     bytes : Vec<u8>,
 }
 
@@ -47,14 +48,59 @@ impl TargetFile {
 
         Ok(
             Self {
-                content_size : content_len_c,
+                _content_size : content_len_c,
                 bytes : file,
-                title_size : title_len_c,
+                _title_size : title_len_c,
             }
         )
     }
 
+    pub fn from_bytes(path : PathBuf, bytes : &[u8]) {
+        /* 
+        for i in 0..16 {
+            print!("{} ", bytes[i]);
+        }
+        */
+        let mut content_size : u32 = 0;
+        for i in 0..4 {
+            let b = Self::read_byte(bytes, i*4);
+            content_size *= 256;
+            println!("{}", b);
+            content_size += b as u32;
+        }
+
+        let mut _title_size : u16 = 0;
+        for i in 4..6 {
+            let b = Self::read_byte(bytes, i*4);
+            _title_size *= 256;
+            _title_size += b as u16;
+        }
+
+        //println!("{} {}", content_size, title_size);
+
+        let mut file_contents : Vec<u8> = vec![];
+        for i in 6..(6+content_size) {
+            let byte = Self::read_byte(bytes, (i as usize)*4);
+            file_contents.push(
+                byte
+            );
+        }
+
+        let mut file = fs::File::create(path).unwrap();
+        file.write_all(&file_contents.as_slice()).unwrap();
+
+    }
+
     pub fn bytes(&self) -> &Vec<u8> {
         return &self.bytes;
+    }
+
+    fn read_byte(arr : &[u8], start : usize) -> u8 {
+        let mut byte : u8 = 0;
+        for i in 0..4 {
+            byte *= 4;
+            byte += arr[start + i] % 4;
+        }
+        return byte;
     }
 }
