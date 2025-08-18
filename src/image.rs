@@ -1,6 +1,8 @@
-use std::path::PathBuf;
+use std::{fmt::format, path::PathBuf};
 use std::fs::File;
 use std::io::BufWriter;
+
+use colored::Colorize;
 
 use png::{Reader};
 
@@ -34,6 +36,13 @@ impl PngFile {
         let info = self.reader.next_frame(&mut buf).unwrap();
         let bytes = &buf[..info.buffer_size()];
         let in_animation = self.reader.info().frame_control.is_some();
+
+        if data.len() * 4 > buf.len() {
+            eprintln!("{}",
+                format!("Must inject {} bytes in {} bytes of pixel data.\nThere need to be at least 4 times as many pixel bytes as injection bytes.", data.len(), buf.len()).red().bold()
+            );
+            return Err("Provided data is to big to be contained by the image file.")
+        }
 
         if in_animation {
             return Err("Animated PNGs are not supported.");
@@ -77,8 +86,11 @@ impl PngFile {
         let mut writer = encoder.write_header().unwrap();
 
         writer.write_image_data(&new_data).unwrap();
-        println!("Wrote data to file. (total payload of {} bytes)",
-            data.len());
+        println!(
+            "{}",
+            format!("Wrote data to file. (total payload of {} bytes)",
+            data.len()).green()
+        );
 
         Ok(())
     }

@@ -27,7 +27,6 @@ fn main() -> Result<(), &'static str> {
     let img_path = args.image_path;
     let save_path = args.save_path;
     let extract_mode = args.extract;
-    println!("{}", extract_mode);
 
     let mut img_file : PngFile = PngFile::from_path(img_path)?;
 
