@@ -65,7 +65,7 @@ impl TargetFile {
         for i in 0..4 {
             let b = Self::read_byte(bytes, i*4);
             content_size *= 256;
-            println!("{}", b);
+            //println!("{}", b);
             content_size += b as u32;
         }
 
@@ -89,8 +89,24 @@ impl TargetFile {
             );
         }
 
-        let mut file = fs::File::create(path).unwrap();
-        file.write_all(&file_contents.as_slice()).unwrap();
+        if path.is_file() {
+            let mut file = fs::File::create(path).unwrap();
+            file.write_all(&file_contents.as_slice()).unwrap();
+        } else {
+            let mut file_name : String = String::new(); 
+            for i in (6+content_size)..(6+content_size+title_size as u32){
+                let byte = Self::read_byte(bytes, (i as usize)*4);
+                file_name.push(
+                    byte as char
+                );
+            }
+            let mut new_path = path.clone();
+            new_path.push(file_name);
+            let mut file = fs::File::create(new_path).unwrap();
+            file.write_all(&file_contents.as_slice()).unwrap();
+        }
+
+        
 
     }
 

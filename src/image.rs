@@ -1,4 +1,4 @@
-use std::{fmt::format, path::PathBuf};
+use std::{path::PathBuf};
 use std::fs::File;
 use std::io::BufWriter;
 
