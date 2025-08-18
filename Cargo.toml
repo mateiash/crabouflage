@@ -4,7 +4,7 @@ version = "0.1.1"
 edition = "2024"
 description = "Hide arbitrary data in your .png files, through steganography."
 repository = "https://github.com/mateiash/crabouflage"
-license-file = "MIT"
+license = "MIT"
 
 [dependencies]
 clap = { version = "4.5.41", features = ["derive"] }
