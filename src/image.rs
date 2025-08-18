@@ -77,7 +77,8 @@ impl PngFile {
         let mut writer = encoder.write_header().unwrap();
 
         writer.write_image_data(&new_data).unwrap();
-        println!("Wrote data to file.");
+        println!("Wrote data to file. (total payload of {} bytes)",
+            data.len());
 
         Ok(())
     }

@@ -12,8 +12,8 @@ use crate::target::TargetFile;
 struct Args {
     #[clap(long, short)]
     image_path: PathBuf,
-    #[clap(long, short)]
-    target_path: PathBuf,
+    #[clap(long, short, default_missing_value = None)]
+    target_path: Option<PathBuf>,
     #[clap(long, short)]
     save_path: PathBuf,
     #[clap(long, short, action)]
@@ -36,7 +36,7 @@ fn main() -> Result<(), &'static str> {
         return Ok(());
     }
 
-    let target_path = args.target_path;
+    let target_path = args.target_path.unwrap();
     let target_file : TargetFile = TargetFile::from_path(target_path)?;
     img_file.inject(target_file.bytes(), save_path)?;
 

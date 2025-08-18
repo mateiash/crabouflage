@@ -69,14 +69,17 @@ impl TargetFile {
             content_size += b as u32;
         }
 
-        let mut _title_size : u16 = 0;
+        let mut title_size : u16 = 0;
         for i in 4..6 {
             let b = Self::read_byte(bytes, i*4);
-            _title_size *= 256;
-            _title_size += b as u16;
+            title_size *= 256;
+            title_size += b as u16;
         }
 
-        //println!("{} {}", content_size, title_size);
+        println!("Extracting a payload of {} bytes, with {} bytes of content.", 
+            content_size + title_size as u32 + 6,
+            content_size
+        );
 
         let mut file_contents : Vec<u8> = vec![];
         for i in 6..(6+content_size) {
