@@ -10,14 +10,20 @@ use crate::target::TargetFile;
 
 #[derive(Debug, Parser)]
 struct Args {
-    #[clap(long, short)]
-    image_path: PathBuf,
-    #[clap(long, short, default_missing_value = None)]
-    target_path: Option<PathBuf>,
-    #[clap(long, short)]
-    save_path: PathBuf,
+    /// If not included, inject data into the file.
+    /// If included, extract data previously injected into the file.
     #[clap(long, short, action)]
     extract : bool,
+    /// File to inject to or to extract from.
+    #[clap(long, short)]
+    image_path: PathBuf,
+    /// File to be injected, only needs to be provided when the extract flag is not included.
+    #[clap(long, short, default_missing_value = None)]
+    target_path: Option<PathBuf>,
+    /// Location/file for storing the result of the operation.
+    #[clap(long, short)]
+    save_path: PathBuf,
+
 }
 
 
