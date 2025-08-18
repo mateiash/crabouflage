@@ -74,4 +74,5 @@ cargo install --path .
 ```
 
 Try it out by downloading and extracting from this image!
+
 ![Camouflaged ferris](assets/crabouflaged.png)

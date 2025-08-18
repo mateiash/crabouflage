@@ -37,7 +37,7 @@ enum Command {
 fn main() -> Result<(), &'static str> {
     let cli = Cli::parse();
 
-    let img_path;
+    let img_path: PathBuf;
     let save_path;
     let mut extract_mode = false;
 
@@ -54,6 +54,12 @@ fn main() -> Result<(), &'static str> {
             save_path = PathBuf::new();
             extract_mode = true;
         }
+    }
+
+    if img_path.extension().unwrap() != "png" {
+        return Err(
+            "Please provide a png file as the input file."
+        );
     }
 
     let mut img_file : PngFile = PngFile::from_path(img_path)?;
