@@ -4,6 +4,8 @@ use std::io::BufWriter;
 
 use png::{Reader};
 
+use crate::target::TargetFile;
+
 pub struct PngFile {
     reader : Reader<File>,
 }
@@ -76,6 +78,21 @@ impl PngFile {
 
         writer.write_image_data(&new_data).unwrap();
         println!("Wrote data to file.");
+
+        Ok(())
+    }
+
+    pub fn extract(&mut self, save_path : PathBuf) -> Result<(), &'static str> {
+        let mut buf = vec![0; self.reader.output_buffer_size()];
+        let info = self.reader.next_frame(&mut buf).unwrap();
+        let bytes = &buf[..info.buffer_size()];
+        let in_animation = self.reader.info().frame_control.is_some();
+
+        if in_animation {
+            return Err("Animated PNGs are not supported.");
+        }
+        
+        TargetFile::from_bytes(save_path, bytes);
 
         Ok(())
     }

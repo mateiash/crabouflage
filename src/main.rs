@@ -1,5 +1,3 @@
-use std::io::{BufWriter};
-use std::fs::{File};
 use std::path::{PathBuf};
 
 use clap::Parser;
@@ -27,13 +25,19 @@ fn main() -> Result<(), &'static str> {
     let args = Args::parse();
 
     let img_path = args.image_path;
-    let target_path = args.target_path;
     let save_path = args.save_path;
     let extract_mode = args.extract;
     println!("{}", extract_mode);
 
-    let target_file : TargetFile = TargetFile::from_path(target_path)?;
     let mut img_file : PngFile = PngFile::from_path(img_path)?;
+
+    if extract_mode {
+        img_file.extract(save_path)?;
+        return Ok(());
+    }
+
+    let target_path = args.target_path;
+    let target_file : TargetFile = TargetFile::from_path(target_path)?;
     img_file.inject(target_file.bytes(), save_path)?;
 
     Ok(())
