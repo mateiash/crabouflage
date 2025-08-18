@@ -18,14 +18,18 @@ struct Cli {
 enum Command {
     /// Inject a payload into an image
     Embed {
-        ///
+        /// Path of the image to inject into
         image_path: PathBuf,
+        /// Path of the payload
         payload_path: PathBuf,
+        /// Path for the resulting file
         output_path: PathBuf,
     },
     /// Extract payload from an image
     Extract {
+        /// Path of the image to extract from
         image_path: PathBuf,
+        /// Path for the extracted file
         output_path: PathBuf,
     },
 }
